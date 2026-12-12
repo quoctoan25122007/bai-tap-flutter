@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'TrangHoSo.dart';
 import 'ListSanphamSP.dart';
 import 'Trang2.dart';
 import 'Trang4.dart';
+import 'TrangHoSo.dart';
 
 void main() => runApp(const MyApp());
 
@@ -13,9 +13,13 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Trang chủ',
+      title: 'Cửa hàng sản phẩm',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(primarySwatch: Colors.indigo),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+        useMaterial3: true,
+        fontFamily: 'Roboto',
+      ),
       home: const TrangChu(),
     );
   }
@@ -29,64 +33,67 @@ class TrangChu extends StatefulWidget {
 }
 
 class _TrangChuState extends State<TrangChu> {
-  // Lưu mục menu đang được chọn
   int selectedIndex = 0;
 
-  // Danh sách các màn hình hiển thị trong body
-  final List<Widget> pages = [
+  // Mỗi tên menu phải trỏ đúng màn hình cùng vị trí trong danh sách này.
+  final List<Widget> pages = const [
     ListSanphamSP(),
     TrangHoSo(),
     Trang2(),
     Trang4(),
   ];
 
-  // Danh sách tên menu
-  final List<String> menuItems = ['Home', 'Sản phẩm', 'Trang2', 'Trang 4'];
+  final List<String> menuItems = const [
+    'Sản phẩm',
+    'Hồ sơ sinh viên',
+    'Công việc',
+    'Trang chủ',
+  ];
+
+  final List<IconData> menuIcons = const [
+    Icons.shopping_bag_outlined,
+    Icons.person_outline,
+    Icons.check_circle_outline,
+    Icons.home_outlined,
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Trang chu',
-        style: TextStyle(fontSize: 30, fontFamily: 'Northwell'),
+        title: const Text(
+          'Cửa hàng sản phẩm',
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
         ),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
       ),
-
-      // Thanh menu
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
             const DrawerHeader(
               decoration: BoxDecoration(color: Colors.indigo),
-              child: Text(
-                'MENU',
-                style: TextStyle(color: Colors.white, fontSize: 24),
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                child: Text(
+                  'MENU ỨNG DỤNG',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ),
-
-            // Tạo các mục menu
             ...List.generate(menuItems.length, (index) {
               return ListTile(
-                leading: Icon(
-                  index == 0
-                      ? Icons.home
-                      : index == 0
-                      ? Icons.shopping_bag_outlined
-                      : Icons.looks_two,
-                ),
+                leading: Icon(menuIcons[index]),
                 title: Text(menuItems[index]),
                 selected: selectedIndex == index,
                 selectedTileColor: Colors.indigo.shade100,
-
-                // Xử lý sự kiện click
                 onTap: () {
-                  setState(() {
-                    selectedIndex = index;
-                  });
-
+                  setState(() => selectedIndex = index);
                   Navigator.pop(context);
                 },
               );
@@ -94,10 +101,7 @@ class _TrangChuState extends State<TrangChu> {
           ],
         ),
       ),
-
-      // Nội dung thay đổi theo menu được chọn
-      body: pages[selectedIndex],
-
+      body: IndexedStack(index: selectedIndex, children: pages),
       bottomNavigationBar: SafeArea(
         top: false,
         child: SizedBox(
@@ -106,30 +110,28 @@ class _TrangChuState extends State<TrangChu> {
             children: List.generate(3, (index) {
               final pageIndex = index + 1;
               final isSelected = selectedIndex == pageIndex;
-              final color = isSelected ? Colors.indigo : const Color.fromARGB(255, 196, 56, 56);
-              final labels = ['Sản phẩm', 'Trang 2', 'Trang 4'];
+              final labels = ['Hồ sơ', 'Công việc', 'Trang chủ'];
               final icons = [
-                Icons.shopping_bag_outlined,
-                Icons.looks_two,
-                Icons.looks_3,
+                Icons.person_outline,
+                Icons.check_circle_outline,
+                Icons.home_outlined,
               ];
 
               return Expanded(
                 child: InkWell(
-                  onTap: () {
-                    setState(() {
-                      selectedIndex = pageIndex;
-                    });
-                  },
+                  onTap: () => setState(() => selectedIndex = pageIndex),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(icons[index], color: color),
+                      Icon(
+                        icons[index],
+                        color: isSelected ? Colors.indigo : Colors.grey,
+                      ),
                       const SizedBox(height: 4),
                       Text(
                         labels[index],
                         style: TextStyle(
-                          color: color,
+                          color: isSelected ? Colors.indigo : Colors.grey,
                           fontWeight: isSelected
                               ? FontWeight.bold
                               : FontWeight.normal,
