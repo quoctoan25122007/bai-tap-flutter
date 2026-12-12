@@ -1,0 +1,19 @@
+- Thông tin table product1
++ Cấu trúc bảng
+CREATE TABLE IF NOT EXISTS public.product1 (
+    id BIGINT PRIMARY KEY,
+    title TEXT NOT NULL,
+    price NUMERIC(12, 2),
+    description TEXT,
+    category TEXT,
+    image TEXT,
+    rating_rate NUMERIC(3, 1),
+    rating_count INTEGER
+);
++ Link đến bảng product1:
+https://ocateixuzulwmrtxseom.supabase.co/rest/v1/product1
+
++ Thông tin supabase:
+https://ocateixuzulwmrtxseom.supabase.co
++ API Key:
+anon key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9jYXRlaXh1enVsd21ydHhzZW9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYyMTYyMTQsImV4cCI6MjA3MTc5MjIxNH0.w7PLqjLGj4hNNGDh81NwDodEUCCqVSVm_PL0FpYWif8
